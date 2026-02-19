@@ -4,6 +4,7 @@ import com.badlogic.gdx.ApplicationAdapter
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.OrthographicCamera
 import com.badlogic.gdx.graphics.Texture
+import com.badlogic.gdx.graphics.g2d.PolygonSpriteBatch
 import com.badlogic.gdx.graphics.g2d.TextureAtlas
 import com.badlogic.gdx.input.GestureDetector
 import com.badlogic.gdx.input.GestureDetector.GestureListener
@@ -12,13 +13,18 @@ import com.badlogic.gdx.math.Vector3
 import com.badlogic.gdx.math.Vector4
 import com.badlogic.gdx.utils.ScreenUtils
 import com.badlogic.gdx.utils.viewport.ScreenViewport
-import com.esotericsoftware.spine.*
-import com.esotericsoftware.spine.utils.TwoColorPolygonBatch
+import com.esotericsoftware.spine.AnimationState
+import com.esotericsoftware.spine.AnimationStateData
+import com.esotericsoftware.spine.Skeleton
+import com.esotericsoftware.spine.SkeletonBinary
+import com.esotericsoftware.spine.SkeletonData
+import com.esotericsoftware.spine.SkeletonJson
+import com.esotericsoftware.spine.SkeletonRenderer
 import java.lang.Math.clamp
 
 /** [com.badlogic.gdx.ApplicationListener] implementation shared by all platforms.  */
 class Main(val platform: Platform) : ApplicationAdapter(), GestureListener {
-    private lateinit var batch: TwoColorPolygonBatch
+    private lateinit var batch: PolygonSpriteBatch
     private lateinit var camera: OrthographicCamera
     private lateinit var viewport: ScreenViewport
     private lateinit var renderer: SkeletonRenderer
@@ -34,7 +40,7 @@ class Main(val platform: Platform) : ApplicationAdapter(), GestureListener {
 
     override fun create() {
         Gdx.input.inputProcessor = GestureDetector(this)
-        batch = TwoColorPolygonBatch()
+        batch = PolygonSpriteBatch()
         camera = OrthographicCamera()
         viewport = ScreenViewport()
         renderer = SkeletonRenderer()
